@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Muslims in ML Workshop | NeurIPS'26 ">
+    <meta name="author" content="Muslims in ML Workshop | NeurIPS'26">
+    <meta property="og:image" content="../../assets/images/COVER.jpg">
+    <link rel="shortcut icon" href="../../assets/images/logo.png" type="image/png">
+    <title>Muslims in ML Workshop | NeurIPS'26 </title>
+    <meta name="theme-color" content="#157878" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="stylesheet" href="../../assets/css/style.css?v=" />
+    
+    <style>
+      /* Page-Specific Navigation Menu Styles */
+      .nav-container {
+        background: rgba(124, 22, 4, 0.95);
+        backdrop-filter: blur(10px);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        padding: 1rem 0;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      }
+      
+      .nav-menu {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 0 2rem;
+      }
+      
+      .nav-links {
+        display: flex;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        gap: 2rem;
+      }
+      
+      .nav-links a {
+        color: white;
+        text-decoration: none;
+        padding: 0.5rem 1rem;
+        border-radius: 5px;
+        transition: all 0.3s ease;
+        font-weight: 500;
+      }
+      
+      .nav-links a:hover,
+      .nav-links a.active {
+        background: rgba(255, 255, 255, 0.2);
+        transform: translateY(-2px);
+      }
+      
+      /* Mobile Menu */
+      .mobile-menu-btn {
+        display: none;
+        background: none;
+        border: none;
+        color: white;
+        font-size: 1.5rem;
+        cursor: pointer;
+        padding: 0.5rem;
+      }
+      
+      /* Section Styling */
+      .content-section {
+        padding: 3rem 0;
+        min-height: 50vh;
+        text-align: justify;
+      }
+      
+      .content-section:nth-child(even) {
+        background: rgb(255, 255, 255);
+      }
+      
+      /* Smooth Scrolling */
+      html {
+        scroll-behavior: smooth;
+      }
+      
+      /* Organizers Grid */
+      .organizers-container {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        margin: 2rem 0;
+      }
+      
+      .person {
+        margin-bottom: 10px;
+      }
+      
+      .person b {
+        display: block;
+        font-weight: bold;
+        color: black;
+      }
+      
+      /* Profile Styles for Program Section */
+      .profile-container {
+        margin: 2rem 0;
+      }
+      
+      .profile-section {
+        display: flex;
+        gap: 1rem;
+        margin: 1.5rem 0;
+        align-items: flex-start;
+      }
+      
+      .image-container {
+        flex-shrink: 0;
+      }
+      
+      .profile-image {
+        width: 120px;
+        height: 120px;
+        border-radius: 10px;
+        object-fit: cover;
+      }
+      
+      .content-container {
+        flex: 1;
+      }
+      
+      .details-info {
+        font-size: 0.9rem;
+        line-height: 1.4;
+        margin-top: 0.5rem;
+      }
+      
+      /* Table Styles */
+      table {
+        width: 100%;
+        border-collapse: none;
+        margin: 2rem 0;
+      }
+      
+      th, td {
+        border: 2px solid grey;
+        padding: 8px;
+        text-align: left;
+      }
+      
+      th {
+        background-color: #f2f2f2;
+      }
+      
+      /* Responsive Design */
+      @media only screen and (max-width: 1200px) {
+        .organizers-container {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      
+      @media only screen and (max-width: 768px) {
+        .nav-links {
+          display: none;
+          position: absolute;
+          top: 100%;
+          left: 0;
+          right: 0;
+          background: rgba(114, 44, 3, 0.98);
+          flex-direction: column;
+          padding: 1rem;
+          gap: 0;
+          box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .nav-links.active {
+          display: flex;
+        }
+        
+        .nav-links a {
+          padding: 1rem;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .mobile-menu-btn {
+          display: block;
+        }
+        
+        .nav-menu {
+          position: relative;
+        }
+        
+        .organizers-container {
+          grid-template-columns: 1fr;
+        }
+        
+        .profile-section {
+          flex-direction: column;
+          text-align: center;
+        }
+        p {
+          text-align: justify;
+        }
+        .content-section {
+          padding: 2rem 0;
+          text-align: left;
+        }
+        .dropdown{
+          z-index: 9999;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="page-header" role="banner">
+      <img src="../../assets/images/logo.png" style="border-radius: 10%;" alt="MuslinsInML logo" width="100" height="100"> &nbsp;
+      <img src="../../assets/images/NeurIPS_logo.png" style="border-radius: 10%;" alt="NeurIPS logo" width="100" height="100">
+      
+      <h1 class="project-name" style="margin-bottom: 0;">Muslims in ML Workshop</h1>
+      <h2 style="margin-top: 0;">Co-located with <a href="https://neurips.cc/" target="_blank" style="color: white">NeurIPS 2026</a></h2>
+      <p></p>
+
+      <!-- Original Navigation Menu -->
+      <a href="../../index.html" class="btn bf">Community Home</a>
+      <a href="#home" class="btn bf bactive">NeurIPS 2026</a>
+      <a href="../index.html" class="btn bf">Past Editions</a>
+
+      <!-- Original Dropdown Menu -->
+      <div class="dropdown" style="z-index: 9999;"> 
+        <button class="btn" onclick="toggleDropdown()">Menu &#9662;</button>
+        <div id="dropdownContent" style="width: 92%; align-self: center; display: none; position: fixed; background-color: rgb(231, 225, 188); z-index: 990;">
+          <a href="../../index.html" class="short-btn">Community Home</a>
+          <a href="../index.html" class="short-btn">Past Editions</a>
+        </div>
+      </div>
+      <script>
+        function toggleDropdown() {
+          var dropdownContent = document.getElementById("dropdownContent");
+          dropdownContent.style.display = (dropdownContent.style.display === "none" || dropdownContent.style.display === "") ? "block" : "none";
+        }
+      </script>
+    </header>
+
+    <!-- Page-Specific Navigation Menu -->
+    <nav class="nav-container">
+      <div class="nav-menu">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#home" class="nav-link">Home</a></li>
+          <li><a href="#call-for-papers" class="nav-link">Call for Papers</a></li>
+          <li><a href="#program" class="nav-link">Program</a></li>
+          <li><a href="#faq" class="nav-link">FAQ</a></li>
+          <li><a href="#organizers" class="nav-link">Organizers</a></li>
+          <!-- <li><a href="accepted_papers.html" target="_blank">Accepted Papers</a></li> -->
+        </ul>
+        
+        <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+      </div>
+    </nav>
+
+    <main id="content" class="main-content" role="main">
+      
+      <!-- HOME SECTION -->
+      <section id="home" class="content-section">
+        <h1 id="overview">The 7th Muslims in ML Workshop at <a href="https://neurips.cc/" target="_blank">NeurIPS 2026</a></h1>
+        <hr style="height:6px;border-width:0;color:gray;background-color:gray">
+
+        <p style="text-align: justify;">
+         The 7th Muslims in ML (MusIML) Workshop continues its tradition of success at top-tier conferences, providing a vibrant academic and social platform for the global Muslim community in machine learning. This workshop directly responds to NeurIPS's call for Affinity Groups, focusing on the intersection of machine learning, fairness, and the global Muslim community to explore its unique challenges and opportunities. Our core objective is to foster high-quality original research, promote ethical AI solutions tailored to diverse cultural, linguistic, and economic contexts, and create an inclusive and safe academic space for Muslim researchers. 
+        </br>
+         The MusIML community has an extensive track record of organizing successful events at premier conferences. Since 2020, we have organized 12 official events, including 6 workshops and 7 social and mentoring events. Our workshops have become a staple affinity event at both NeurIPS and NeurIPS. The community has shown consistent growth, from approximately 100 attendees at our inaugural workshop at NeurIPS 2020 to accepting 60 papers with 300+ attendees at NeurIPS 2025, demonstrating our expanding influence and the increasing engagement of our community.
+      </br>
+         <b>The 7th Muslims in ML workshop will be held in Sydney, co-located with NeurIPS 2026.</b>
+      </p>
+
+      <h2>Our Goals</h2>
+      <hr>
+      <p>The Muslims in ML Workshop aims to:</p>
+
+      <ul>
+          <li>Build a global network of Muslim researchers and professionals in ML.</li>
+          <li>Promote research that addresses biases and challenges faced by Muslim communities.</li>
+          <li>Provide mentorship and networking opportunities for researchers, particularly from Muslim-majority countries.</li>
+          <li>Create space for discussions on ethical AI, inclusivity, and decolonizing AI research.</li>
+      </ul>
+
+        <h3>Our Mission and Vision</h3>
+        <hr>
+        <p>
+            The MusIML workshop seeks to provide a platform for the machine learning community to engage in thoughtful discussions about the impact of artificial intelligence (AI) and machine learning (ML) technologies on Muslim individuals and communities. Our goal is to highlight both the opportunities for advancement and the risks of harm to those who identify with, are culturally connected to, or are categorized as Muslim.
+            We aim to foster an inclusive environment where issues related to bias, ethical concerns, and representation in AI and ML can be addressed through research, collaboration, and advocacy. By bringing together academics, professionals, and practitioners, we strive to ensure that the benefits of ML extend equitably to Muslim communities while minimizing potential harms.
+        </p>
+        <p>
+            Our vision is to create a more equitable and just future where AI and ML technologies work to uplift Muslim communities, reduce societal biases, and foster innovation that respects and values cultural, religious, and ethical differences. We envision a world where Muslims and those in Muslim-majority regions are empowered to contribute to and benefit from advancements in machine learning.
+            Through ongoing discussions, research, and collaborations, we aspire to create positive change by addressing systemic challenges in technology, enhancing inclusion, and advocating for fair representation of Muslims in the ML field.
+        </p>
+      </section>
+
+      <!-- CALL FOR PAPERS SECTION -->
+      <section id="call-for-papers" class="content-section" style="text-align: justify;">
+        <h1 id="call-for-abstracts"><b>Call for Papers</b>: MusiML@NeurIPS2026</h1>
+        <hr style="height:6px;border-width:0;color:gray;background-color:gray">
+
+        <p>We are pleased to announce the <strong>7th Muslims in Machine Learning (MusIML) Workshop</strong>, which will take place at <strong>NeurIPS 2026</strong>, in Seoul, South Korea. This workshop aims to amplify the development and use of machine learning (ML) in Muslim communities including Muslim-majority countries and strategies for global societal impact through AI and ML.</p>
+
+        <h2>Workshop Overview</h2><hr>
+        <p>The MusIML workshop serves as a platform for researchers and practitioners to explore the intersection of machine learning, AI, and Muslim communities. Our mission is to promote high-quality research that not only fosters growth within Muslim communities but also advances strategies to improve fairness, inclusion, and ethical AI. We encourage contributions that address these challenges and highlight how ML can be a tool for positive change, especially for Muslims in both Muslim-majority countries and global communities.</p>
+
+        <h2>Workshop Tracks</h2><hr>
+
+        <h3>Track 1: ML research addressing challenges faced by Muslim communities and research related to Islamic contexts</h3>
+        <p>This track is open to all researchers, regardless of religious or ethnic background, and encourages submissions that promote the use of ML to support and empower Muslim communities globally, including in Muslim-majority countries. Published and/or In-progress work is welcome. Areas of interest include but are not limited to:</p>
+        <ul>
+          <li><strong>Growth of Muslims in ML:</strong> Initiatives that expand educational and professional opportunities for Muslims in ML, promote access, and encourage representation in the field.</li>
+          <li><strong>ML for Social Good:</strong> Using ML/AI to engage Muslim youth, promote community outreach, enhance societal well-being, and improve governance, healthcare, or education in Muslim communities.</li>
+          <li><strong>Language and Speech Technologies:</strong> Advancements in tools for languages spoken in Muslim communities, such as Arabic, Urdu, and Persian.</li>
+          <li><strong>Computational Analysis of Islamic Scriptures:</strong> Digital humanities research, including computational studies of Hadith or Quranic texts.</li>
+          <li><strong>Data Collection and Representation:</strong> Rich datasets from diverse Muslim communities.</li>
+          <li><strong>Mitigating Algorithmic Bias and Discrimination:</strong> Research exploring strategies that mitigate algorithmic bias and related topics that impact Muslim individuals and communities.</li>
+        </ul>
+
+        <h3>Track 2: Machine learning research by Muslim authors</h3>
+        <p>This track invites submissions from researchers who self-identify as Muslim. Published and/or In-progress work is welcome. We encourage work that explores the frontiers of machine learning and AI, including but not limited to:</p>
+        <ul>
+          <li><strong>LLMs, MLLMs, Generative AI:</strong> Research focused on large language models, generative AI systems, cutting-edge vision models, self-supervised learning, and advancements in multilingual capabilities, especially for languages spoken by Muslim communities.</li>
+          <li><strong>Applications of ML:</strong> In vision, language, speech, and audio.</li>
+          <li><strong>Machine Learning for Society:</strong> For example, in education, health, climate, and social sciences.</li>
+          <li><strong>Probabilistic Methods:</strong> Deep learning, reinforcement learning, and optimization.</li>
+          <li><strong>Social and Economic Aspects of ML:</strong> Fairness, interpretability, human-AI interaction, privacy, safety, and strategic behavior.</li>
+          <li><strong>Federated Learning and AI-driven Innovations:</strong> For healthcare and smart cities and public services such as governance, energy, and traffic management.</li>
+          <li><strong>Evaluation Methodologies and Scalable Infrastructures</strong></li>
+          <li><strong>Robotics and NeuroAI:</strong> Including research at the intersection of neuroscience, AI, and cognitive science.</li>
+          <li><strong>AI Ethics and Safety:</strong> Data privacy, interpretable AI, green AI, red teaming in AI, etc.</li>
+        </ul>
+
+        <h3>Track 3: Machine learning competition proposals for social impact in Muslim communities</h3>
+        <p>This track invites proposals for machine learning competitions that address challenges relevant to Muslim communities worldwide. Submissions should outline a competition concept that promotes fairness, inclusivity, and responsible AI, and may focus on areas such as equitable healthcare access, culturally aware NLP tasks, or AI for social good in Muslim-majority regions.</p>
+
+        <h2>Submission Guidelines</h2><hr>
+        <h3>Tracks 1 and 2</h3>
+          <p>We invite submissions of short papers (up to four pages) including all figures and tables but excluding references in PDF format. 
+          An optional appendix can be included. The appendix will not be considered in the review process.</br>
+          Papers may have been previously published or be under review elsewhere. 
+          All submissions must follow <a target="_blank" href="https://neurips.cc/Conferences/2026/MainTrackHandbook">NeurIPS Author Guidelines</a>. 
+          Submissions must be anonymized, please refrain from including personally identifiable information. Submissions will be reviewed in a double-blind setting.
+          All Track 1 and 2 submissions will be peer-reviewed through
+           <a target="_blank" href="https://openreview.net/group?id=NeurIPS.cc/2026/Workshop/MusIML">OpenReview</a> (https://openreview.net/group?id=NeurIPS.cc/2026/Workshop/MusIML).</p>
+        <p>Accepted papers will be showcased in a <strong>poster session</strong>, and selected authors will present <strong>lightning talks</strong>. Participants will also have the chance to contribute in a <strong>joint poster session</strong> with other NeurIPS affinity groups. 
+          <b>Best Paper Awards will be given to the papers that show technical depth and societal impact.</b></p>
+
+        <h3>Track 3</h3>
+  <p>Competition proposals must describe the problem statement, dataset considerations (including ethical sourcing), evaluation criteria, and potential positive impact. Selected competitions may be featured as part of the workshop program or developed in collaboration with MusIML partners following NeurIPS.
+    Here are some guidelines for the competition proposal: <a href="https://www.overleaf.com/read/prhyyfkdmshj#be9e74" target="_blank">MusiML-SharedTask Template</a>. Please make a copy and work on that.
+    All Track 3 submissions should be submitted through <a target="_blank" href="https://openreview.net/group?id=NeurIPS.cc/2026/Workshop/MusIML">OpenReview</a>, selecting the track while submitting.</p></p>
+  </p>
+  <!-- <h2>Important Dates </h2><hr>
+  <ul>
+    <li>Initiate call for papers: March 20, 2026 (AOE)</li>
+    <li>Submission deadline: <del>May 10, 2026 (AOE)</del> <b><i> (Extended to May 25, 2026 (AOE))</i></b></li>
+    <li>Notification of decision: May 31, 2026 (AOE)</li>
+    <li>Camera Ready submission: June 21, 2026 (AOE)</li>
+    <li>Video submission: June 24, 2026 (AOE)</li>
+    <li>Workshop: July 9, 2026</li> 
+  </ul> -->
+      </section>
+
+      <!-- PROGRAM SECTION -->
+      <section id="program" class="content-section">
+        <h1 id="registration">Program Details </h2>
+        <hr style="height:6px;border-width:0;color:gray;background-color:gray">
+        <h2 id="registration">Registration </h2>
+        <hr>
+        <p style="text-align: justify;">
+          The NeurIPS workshop registration, as listed on <a target="_blank" href="https://neurips.cc/">neurips.cc</a>, would be needed. 
+          Coverage of the registration fee for the NeurIPS workshops or conference may be offered for one author of an accepted paper based on availability <i><b></b></i>.
+        </p> 
+
+<!-- <h2 id="schedule">Schedule</h2> 
+<hr>
+<p style="text-align: justify;">
+  Our workshop will host a mix of invited talks, contributed posters, and discussion sessions (tentative schedule below). 
+</p>
+
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+  }
+
+  .schedule-list {
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  .schedule-item {
+    border: 1px solid #bda77a;
+    background-color: #f5e9d4;
+    padding: 12px 14px;
+    margin-bottom: 8px;
+  }
+
+  .schedule-item:nth-child(even) {
+    background-color: #fff8e6;
+  }
+
+  .time {
+    font-weight: 600;
+    color: #2e241c;
+    display: inline-block;
+    min-width: 110px;
+  }
+
+  .event {
+    font-weight: 500;
+    color: #2f2a25;
+  }
+
+  .speaker {
+    font-size: 13px;
+    color: #3a322a;
+    margin-top: 4px;
+  }
+
+  .type {
+    font-size: 12px;
+    color: #5a4b3a;
+    margin-top: 4px;
+  }
+</style>
+
+<p style="text-align: justify;"><b>Timezone: Asia/Seoul</b></p>
+
+<ul class="schedule-list">
+  <li class="schedule-item">
+    <span class="time">9:30 a.m.</span>
+    <span class="event">Registration</span>
+    <div class="type">Registration</div>
+  </li>
+  <li class="schedule-item">
+    <span class="time">10:00 a.m.</span>
+    <span class="event">Opening Remarks</span>
+    <div class="speaker">Ehsaneddin Asgari</div>
+    <div class="type">Opening Remarks</div>
+  </li>
+  <li class="schedule-item">
+    <span class="time">10:15 a.m.</span>
+    <span class="event">Causal Representation Learning, Causal Generative AI, and Beyond</span>
+    <div class="speaker">Prof. Kun Zhang (MBZUAI)</div>
+    <div class="type">Invited Talk</div>
+  </li>
+  <li class="schedule-item">
+    <span class="time">10:45 a.m.</span>
+    <span class="event">AI for Social Good: Advancing Autism Detection through Multi-Modal Emotion Estimation</span>
+    <div class="speaker">Prof. Aznul Sabri (Universiti Malaya)</div>
+    <div class="type">Invited Talk</div>
+  </li>
+  <li class="schedule-item">
+    <span class="time">11:15 a.m.</span>
+    <span class="event">Process-Oriented Creativity Assessment</span>
+    <div class="speaker">Ms. Yan Sha (University of Alberta)</div>
+    <div class="type">Oral Presentation</div>
+  </li>
+  <li class="schedule-item">
+    <span class="time">11:25 a.m.</span>
+    <span class="event">Not Neurotic Enough!: Behavioural Asymmetry Across Activation Interventions for Big Five Personality Control in LLMs</span>
+    <div class="speaker">Ms. Hala Sheta (University of Waterloo)</div>
+    <div class="type">Oral Presentation</div>
+  </li>
+  <li class="schedule-item">
+    <span class="time">11:35 a.m.</span>
+    <span class="event">Shift Happens: Robustness and Reliability of Multimodal Foundation Models</span>
+    <div class="speaker">Naman Goyal (Google DeepMind) and Jenny Ni (Google)</div>
+    <div class="type">Invited Talk</div>
+  </li>
+  <li class="schedule-item">
+    <span class="time">12:00 p.m.</span>
+    <span class="event">Lunch Break (Google Table)</span>
+    <div class="type">Break</div>
+  </li>
+  <li class="schedule-item">
+    <span class="time">1:30 p.m.</span>
+    <span class="event">Crowd Navigation for Mobile Robots with Focused Risk Perception</span>
+    <div class="speaker">Mr. Hafiq Anas (Universiti Brunei Darussalam)</div>
+    <div class="type">Oral Presentation</div>
+  </li>
+  <li class="schedule-item">
+    <span class="time">1:40 p.m.</span>
+    <span class="event">IsnadGuard: Detecting Fabricated Chains of Narration in Hadith Transmission Networks</span>
+    <div class="speaker">Mr. Ghaleb Aldoboni (MBZUAI)</div>
+    <div class="type">Oral Presentation</div>
+  </li>
+  <li class="schedule-item">
+    <span class="time">1:50 p.m.</span>
+    <span class="event">Rescaling Asynchronous Stochastic Gradient Descent for Optimal Performance</span>
+    <div class="speaker">Mr. Ammar Mahran (KAUST)</div>
+    <div class="type">Oral Presentation</div>
+  </li>
+  <li class="schedule-item">
+    <span class="time">2:00 p.m.</span>
+    <span class="event">When the Model Shouldn't Cite: Calibrated Abstention for Islamic Citation Hallucination</span>
+    <div class="speaker">Dr. Ahmad Rushdi (Stanford University)</div>
+    <div class="type">Oral Presentation</div>
+  </li>
+  <li class="schedule-item">
+    <span class="time">2:10 p.m.</span>
+    <span class="event">LLMs Struggle to Rank Products Robustly</span>
+    <div class="speaker">Mr. Kumail Alhamoud (MIT)</div>
+    <div class="type">Oral Presentation</div>
+  </li>
+  <li class="schedule-item">
+    <span class="time">2:30 p.m.</span>
+    <span class="event">Quantum Machine Learning: What ML Researchers Need to Know</span>
+    <div class="speaker">Ms. Yousra Farhani (Niels Bohr Institute)</div>
+    <div class="type">Invited Talk</div>
+  </li>
+  <li class="schedule-item">
+    <span class="time">3:45 p.m.</span>
+    <span class="event">LLMs are aligned - but with whom?</span>
+    <div class="speaker">Ms. Pardis Sadat Zahraei (UIUC)</div>
+    <div class="type">Invited Talk</div>
+  </li>
+  <li class="schedule-item">
+    <span class="time">4:15 p.m.</span>
+    <span class="event">Panel: AI and the Future of Society: Safety, Industry, and Global Equity</span>
+    <div class="speaker">Mansur Ali Khan</div>
+    <div class="type">Panel</div>
+  </li>
+  <li class="schedule-item">
+    <span class="time">5:00 p.m.</span>
+    <span class="event">Award and Closing</span>
+    <div class="speaker">Shaokai Yang</div>
+    <div class="type">Awards and Closing</div>
+  </li>
+</ul>
+
+
+
+<p></br></p>
+  <h2 style="text-align: center;">Invited Speakers</h2>
+  <hr>
+  <p style="font-size: smaller;"></br></p>
+  <div class="row" style="max-width: 80%; align-items: center; align-self: center; margin-left: 10%;">
+
+    <div class="person" style="flex-basis: 30%">
+      <img src="./data/img/kun-zhang1.jpg" alt="Kun Zhang">
+      <p><a href="#">Prof. Kun Zhang</a></p>
+      <p>MBZUAI</p>
+    </div>
+    <div class="person" style="flex-basis: 30%">
+      <img src="./data/img/aznul-sabri.png" alt="Aznul Sabri">
+      <p><a href="#">Prof. Aznul Sabri</a></p>
+      <p>Universiti Malaya</p>
+    </div>
+    <div class="person" style="flex-basis: 30%">
+      <img src="./data/img/yousra-farhani.png" alt="Yousra Farhani">
+      <p><a href="#">Ms. Yousra Farhani</a></p>
+      <p>Niels Bohr Institute</p>
+    </div>
+</div>
+
+  <p style="font-size: smaller;"></br></p>
+  <div class="row" style="max-width: 80%; align-items: center; align-self: center; margin-left: 10%;">
+
+    <div class="person" style="flex-basis: 30%">
+      <img src="./data/img/Jenny.jpeg" alt="Jenny Ni">
+      <p><a href="#">Jenny Ni</a></p>
+      <p>Google</p>
+    </div>
+    <div class="person" style="flex-basis: 30%">
+      <img src="./data/img/naman-goyal.jpg" alt="Naman Goyal">
+      <p><a href="#">Naman Goyal</a></p>
+      <p>Google DeepMind</p>
+    </div>
+    <div class="person" style="flex-basis: 30%">
+      <img src="./data/img/pardis-sadat-zahraei.jpg" alt="Pardis Sadat Zahraei">
+      <p><a href="#">Ms. Pardis Sadat Zahraei</a></p>
+      <p>UIUC</p>
+    </div>
+</div>
+
+        </div>
+      </section> -->
+
+
+      
+      <!-- ORGANIZERS SECTION -->
+      <section id="organizers" class="content-section">
+        <h1>Organizing Team</h1>
+        <hr style="height:6px;border-width:0;color:gray;background-color:gray">
+
+        <div class="organizers-container">
+          <div class="person">
+              <img src="../../assets/organizers/man.png" alt="Shaokai Yang">
+              <b>Shaokai Yang</b>
+              University of Alberta
+          </div>
+          <div class="person">
+              <img src="../../assets/organizers/Ahmed Youssef.jpeg" alt="Ahmed Youssef">
+              <b>Ahmed Youssef</b>
+             Synopsys
+          </div>
+          <div class="person">
+              <img src="../../assets/organizers/Ehsaneddin Asgari.jpeg" alt="Ehsaneddin Asgari">
+              <b>Ehsaneddin Asgari</b>
+              Qatar Computing Research Institute
+          </div>
+          <div class="person">
+              <img src="../../assets/organizers/Yousra Farhani.png" alt="Yousra Farhani">
+              <b>Yousra Farhani</b>
+              Niels Bohr Institute
+          </div>
+          <div class="person">
+              <img src="../../assets/organizers/Suleiman Ali Khan.jpeg" alt="Suleiman Ali Khan">
+              <b>Suleiman Ali Khan</b>
+              Amazon
+          </div>
+          <div class="person">
+              <img src="../../assets/organizers/azminewasi.png" alt="Azmine Toushik Wasi">
+              <a target="_blank" style="color:black" href="https://azminewasi.github.io/"><b>Azmine Toushik Wasi</b></a>
+              CIOL
+          </div>
+          <div class="person">
+              <img src="../../assets/organizers/Gasser Elbanna.jpg" alt="Gasser Elbanna">
+              <b>Gasser Elbanna</b>
+              Harvard University
+          </div>
+          <div class="person">
+              <img src="../../assets/organizers/nasik_muhammad_nafi.jpeg" alt="Nasik Muhammad Nafi">
+              <b>Nasik Muhammad Nafi</b>
+              Oak Ridge National Lab
+          </div>
+          <div class="person">
+              <img src="../../assets/organizers/Kamran Soomro.jpg" alt="Kamran Soomro">
+              <b>Kamran Soomro</b>
+              UWE Bristol
+          </div>
+          <div class="person">
+              <img src="../../assets/organizers/Rian Adam Rajagede.jpeg" alt="Rian Adam Rajagede">
+              <b>Rian Adam Rajagede</b>
+              University of Central Florida
+          </div>
+          <div class="person">
+              <img src="../../assets/organizers/Muhammad Irfan Khan.jpeg" alt="Muhammad Irfan Khan">
+              <b>Muhammad Irfan Khan</b>
+              Turku University of Applied Sciences
+          </div>
+        </div>
+
+
+
+        <h2>Join Us</h2><hr>
+          
+          <p>We welcome all researchers— irrespective of their religious/ethnic background —to submit their work and contribute to the development and application of ML in Muslims Countries and Muslim Communities globally. 
+            For more information, please visit our </a><a href="https://www.musiml.org/" class="a" target="_blank">community page</a>.
+          </br>For any questions, email the organizers at: <b>neurips@mail.musiml.org</b>.
+          </br>Also, sign up to <a href="https://forms.gle/hKzmEv9Qfv1ouxZ17" target="_blank">news@mail.musiml.org</a> mailing list by 
+          <a href="https://forms.gle/hKzmEv9Qfv1ouxZ17" class="a" target="_blank">filling out the form</a> 
+          to follow updates about our workshop.
+      </br> Also, join <a target="_blank" href="https://join.slack.com/t/musimlworkshop/shared_invite/zt-2r1eyl4wl-ZWQ~LSSmWlYjbZ2puyCAeA">Muslims in ML Slack</a> group.</p>
+      
+
+
+      
+      <!-- FAQ SECTION -->
+      <section id="faq" class="content-section" style="text-align: justify;">
+        <h1>Frequently Asked Questions</h1>
+        <hr style="height:6px;border-width:0;color:gray;background-color:gray">
+
+        <style>
+          .faq-list {
+            width: 100%;
+            padding: 0;
+            margin: 1.5rem 0;
+          }
+
+          .faq-item {
+            border: 1px solid #bda77a;
+            background-color: #f5e9d4;
+            margin-bottom: 8px;
+          }
+
+          .faq-item[open] {
+            background-color: #fff8e6;
+          }
+
+          .faq-item summary {
+            list-style: none;
+            cursor: pointer;
+            padding: 12px 14px;
+            font-weight: 600;
+            color: #2e241c;
+            position: relative;
+            padding-right: 36px;
+          }
+
+          .faq-item summary::-webkit-details-marker {
+            display: none;
+          }
+
+          .faq-item summary::after {
+            content: "+";
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 18px;
+            color: #5a4b3a;
+          }
+
+          .faq-item[open] summary::after {
+            content: "\2212";
+          }
+
+          .faq-answer {
+            padding: 0 14px 14px 14px;
+            color: #2f2a25;
+            line-height: 1.5;
+          }
+
+          .faq-answer ul {
+            margin: 0.5rem 0;
+          }
+        </style>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Does acceptance to the workshop grant access to the main NeurIPS 2026 conference?</summary>
+            <div class="faq-answer">
+              No. Acceptance to the workshop does not automatically grant access to the main NeurIPS 2026 conference. You will need to register for the conference separately unless you are awarded complimentary registration.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>I require a visa to attend. What should I do?</summary>
+            <div class="faq-answer">
+              If you require a visa, we advise you to officially register for the conference now so you can obtain the official invitation letter for your visa application. If you are later selected for complimentary registration, your conference registration fee will be fully refunded.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Are travel grants or airfare reimbursements offered?</summary>
+            <div class="faq-answer">
+              We do not offer travel grants or airfare reimbursements. We will provide complimentary conference registration to a select group of authors. Eligibility is determined by several factors, including paper acceptance status, selection for oral or spotlight presentations, and career stage.
+            </div>
+          </details>
+<!-- 
+          <details class="faq-item">
+            <summary>Can I present remotely if I cannot attend in person?</summary>
+            <div class="faq-answer">
+              We are not offering remote presentations to paper authors. If a presenter cannot attend in person, we will provide a mechanism to upload a digital copy of the poster and paper for online viewers. 
+              Videos can be submitted through the <a href="https://docs.google.com/forms/d/e/1FAIpQLSe0ckLHi893NBBqCr9EvVDgXW7oG4tQs83fWwNvcg-yjE73eg/viewform" target="_blank">video submission form</a>.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>What are the video submission requirements and deadline?</summary>
+            <div class="faq-answer">
+              Videos can be submitted through the <a href="https://docs.google.com/forms/d/e/1FAIpQLSe0ckLHi893NBBqCr9EvVDgXW7oG4tQs83fWwNvcg-yjE73eg/viewform" target="_blank">video submission form</a>.
+              The deadline for video submissions is 24 June, 2026, AOE. Requirements:
+              <ul>
+                <li>Aspect ratio of 16:9 and resolution of at least 720p. 1080p or 4K is encouraged. The file must be in MP4 format.</li>
+                <li>Duration of 5 to 8 minutes is ideal; up to 10 minutes is acceptable.</li>
+                <li>At the start, clearly state and display the paper title, authors, and affiliations, and state acceptance to the workshop (for example: "This work has been accepted to the 7th Muslims in ML Workshop co-located with NeurIPS 2026").</li>
+                <li>Include background and motivation, main contributions, methodology, key findings, and a conclusion.</li>
+                <li>Displaying both the presenter and the slides is recommended. The presenter can appear in a small window (for example, the bottom-left corner) while the slides take the main screen.</li>
+                <li>Use the <a href="https://www.musiml.org/assets/brand-identity/index.html" target="_blank">Muslims in ML logo and identity</a> to highlight the workshop.</li>
+                <li>Do not add any background music.</li>
+                <li>Slides and posters are optional and, if provided, will be showcased on the workshop website.</li>
+                <li>Upload your video and any optional materials to Google Drive or another platform, with sharing settings that allow everyone at least view access. This is required so the materials can be collected and uploaded to the YouTube channel and website.</li>
+              </ul>
+            </div>
+          </details> -->
+          <details class="faq-item">
+              <summary>Is overnight accommodation provided?</summary>
+              <div class="faq-answer">
+                Authors are welcome to use the workshop venue rooms during event hours. However, the organizers are unable to provide overnight accommodation or hotel bookings.
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>Are meals provided during the workshop?</summary>
+              <div class="faq-answer">
+                Light snacks will be provided during the workshop. Full meals will not be covered by the organizers, so we recommend that you plan your dining accordingly.
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>Is MusIML archival, and will accepted papers appear in proceedings?</summary>
+              <div class="faq-answer">
+                Like almost all NeurIPS workshops, MusIML is non-archival by default, so accepted papers are not published in formal proceedings. Your work therefore remains free to submit elsewhere. All accepted papers and submitted recorded videos will be published in a non-archival manner on the workshop website and YouTube channel. We will later invite a set of top selected papers for an archival opt-in.
+              </div>
+            </details>
+
+          <details class="faq-item">
+            <summary>Who do I contact with questions or concerns?</summary>
+            <div class="faq-answer">
+              Please contact us at <b>neurips@mail.musiml.org</b>.
+            </div>
+          </details>
+        </div>
+      </section>
+
+
+
+      </section>
+
+      <p></br></br></br></br></p>
+    </main>
+
+    <script>
+      // Mobile menu toggle for page-specific navigation
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const navLinks = document.getElementById('navLinks');
+      
+      mobileMenuBtn.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
+      });
+
+      // Smooth scrolling and active link highlighting for page-specific navigation
+      const navLinksElements = document.querySelectorAll('.nav-link');
+      const sections = document.querySelectorAll('.content-section');
+
+      // Add click event listeners for smooth scrolling
+      navLinksElements.forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const targetId = link.getAttribute('href').substring(1);
+          const targetSection = document.getElementById(targetId);
+          
+          if (targetSection) {
+            const offsetTop = targetSection.offsetTop - 100; // Account for fixed nav
+            window.scrollTo({
+              top: offsetTop,
+              behavior: 'smooth'
+            });
+          }
+          
+          // Close mobile menu if open
+          navLinks.classList.remove('active');
+        });
+      });
+
+      // Smooth scrolling for original navigation links
+      const originalNavLinks = document.querySelectorAll('.btn[href^="#"], .short-btn[href^="#"]');
+      originalNavLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const targetId = link.getAttribute('href').substring(1);
+          const targetSection = document.getElementById(targetId);
+          
+          if (targetSection) {
+            const offsetTop = targetSection.offsetTop - 100; // Account for fixed nav
+            window.scrollTo({
+              top: offsetTop,
+              behavior: 'smooth'
+            });
+          }
+          
+          // Close original dropdown if open
+          const dropdownContent = document.getElementById("dropdownContent");
+          if (dropdownContent) {
+            dropdownContent.style.display = "none";
+            dropdownContent.zIndex = 9999; // Reset z-index to avoid overlap
+          }
+        });
+      });
+
+      // Highlight active section on scroll
+      function highlightActiveSection() {
+        let current = '';
+        const scrollPosition = window.scrollY + 150; // Offset for fixed nav
+
+        sections.forEach(section => {
+          const sectionTop = section.offsetTop;
+          const sectionHeight = section.clientHeight;
+          
+          if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+            current = section.getAttribute('id');
+          }
+        });
+
+        navLinksElements.forEach(link => {
+          link.classList.remove('active');
+          if (link.getAttribute('href') === `#${current}`) {
+            link.classList.add('active');
+          }
+        });
+      }
+
+      // Listen for scroll events
+      window.addEventListener('scroll', highlightActiveSection);
+      
+      // Initial call to highlight the correct section
+      highlightActiveSection();
+
+      // Auto-scroll to Program section on initial load if no hash present
+      // document.addEventListener('DOMContentLoaded', function() {
+      //   if (!window.location.hash) {
+      //     var target = document.getElementById('program');
+      //     if (target) {
+      //       var offsetTop = target.offsetTop - 100; // account for fixed nav
+      //       window.scrollTo({ top: offsetTop, behavior: 'smooth' });
+      //       // ensure nav highlight is correct after jump
+      //       highlightActiveSection();
+      //     }
+      //   }
+      // });
+
+      // Close mobile menu when clicking outside
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.nav-menu')) {
+          navLinks.classList.remove('active');
+        }
+      });
+    </script>
+  </body>
+</html>
